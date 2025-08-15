@@ -1,14 +1,12 @@
-const dotenv = require("dotenv");
-dotenv.config({quiet: true});
-const mongoose = require("mongoose");
-const app =require("./app");
-
-mongoose
-  .connect(process.env.MONGODB_URI)
-  .then(() => {
-    console.log("Connected to MongoDB");
-    app.listen(process.env.PORT, () => {
-      console.log("Server is running on port 5000");
-    });
+const app=require("./app")
+const mongoose =require("mongoose")
+const dotenv=require("dotenv")
+dotenv.config({quiet:true})
+const PORT=process.env.PORT
+mongoose.connect(process.env.MONGODB_URI)
+.then(()=>{
+  console.log("Database Connection Successful")
+  app.listen(PORT,()=>{
+console.log(`Server is listening at port ${PORT}`)
   })
-  .catch((err) => console.error("Connection error:", err));
+})

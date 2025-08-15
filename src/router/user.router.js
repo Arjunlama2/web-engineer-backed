@@ -1,13 +1,14 @@
-const express = require('express');
-const router = express.Router();
+const express=require("express")
 
-router.get('/users', (req, res) => {
-  res.send('List of users');
-});
-
-router.post('/login', (req, res) => {
-  res.send('User login');
-});
+const router=express.Router()
 
 
-module.exports = router;
+router.post("/register",(req,res)=>{
+console.log(req.body)
+if(req.body){
+  res.status(200).send("We got your data")
+}
+})
+
+
+module.exports=router

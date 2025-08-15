@@ -1,10 +1,12 @@
-const express = require("express");
-const userRouter = require("./router/user.router");
+const express = require('express');
 const app = express();
-app.use("api/v1",userRouter)
-// app.use("api/v1",ProductRouter)
-// app.use("api/v1",OrderRouter)
-// app.use("api/v1",CartRouter)
-// app.use("api/v1",WishlistRouter)
+
+const userRouter=require("./router/user.router")
+app.use(express.json())
+app.use("/api/v1/user",userRouter)
+
+app.get('/', (req, res) => {
+  res.send('Server is serving ');
+})
 
 module.exports = app;
